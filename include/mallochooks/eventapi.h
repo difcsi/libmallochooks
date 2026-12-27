@@ -27,5 +27,7 @@ void ALLOC_EVENT(post_nonnull_nonzero_realloc)(void *userptr,
 	size_t modified_size, 
 	size_t old_usable_size, 
 	const void *caller, void *__new) ALLOC_EVENT_ATTRIBUTES;
+// Return the size the caller may use, given the underlying malloc's usable size
+size_t ALLOC_EVENT(caller_usable_size)(void *userptr, size_t usable_size) ALLOC_EVENT_ATTRIBUTES;
 
 #endif
