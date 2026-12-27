@@ -22,5 +22,8 @@
 	MALLOC_LINKAGE void *MALLOC_PREFIX(realloc)(void *ptr, size_t size);
 	MALLOC_LINKAGE void *MALLOC_PREFIX(memalign)(size_t boundary, size_t size);
 	MALLOC_LINKAGE int MALLOC_PREFIX(posix_memalign)(void **memptr, size_t alignment, size_t size);
+	MALLOC_LINKAGE void *MALLOC_PREFIX(aligned_alloc)(size_t alignment, size_t size);
+	MALLOC_LINKAGE void *MALLOC_PREFIX(valloc)(size_t size);
+	MALLOC_LINKAGE void *MALLOC_PREFIX(pvalloc)(size_t size);
 	MALLOC_LINKAGE size_t MALLOC_PREFIX(malloc_usable_size)(void *ptr);
 #endif
