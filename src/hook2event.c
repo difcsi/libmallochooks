@@ -192,5 +192,7 @@ void *OUR_HOOK(realloc)(void *userptr, size_t size, const void *caller)
 
 size_t OUR_HOOK(malloc_usable_size)(void *ptr)
 {
-	return NEXT_HOOK(malloc_usable_size)(ptr);
+	size_t size = NEXT_HOOK(malloc_usable_size)(USERPTR_TO_ALLOCPTR(ptr));
+	if (ptr != NULL) size = ALLOC_EVENT(caller_usable_size)(ptr, size);
+	return size;
 }
