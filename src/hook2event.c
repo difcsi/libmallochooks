@@ -125,7 +125,6 @@ void *OUR_HOOK(realloc)(void *userptr, size_t size, const void *caller)
 {
 	void *result_allocptr;
 	void *allocptr = USERPTR_TO_ALLOCPTR(userptr);
-	size_t alignment = sizeof (void*);
 	size_t old_usable_size;
 	#ifdef TRACE_MALLOC_HOOKS
 	fprintf(stderr, "realigning user pointer %p (allocptr: %p) to requested size %zu\n", userptr, 
@@ -136,7 +135,6 @@ void *OUR_HOOK(realloc)(void *userptr, size_t size, const void *caller)
 	if (userptr == NULL)
 	{
 		/* We behave like malloc(). */
-		ALLOC_EVENT(pre_alloc)(&size, &alignment, caller);
 	}
 	else if (size == 0)
 	{
@@ -155,10 +153,10 @@ void *OUR_HOOK(realloc)(void *userptr, size_t size, const void *caller)
 		ALLOC_EVENT(pre_nonnull_nonzero_realloc)(userptr, size, caller);
 	}
 	
-	/* Modify the size, as usual, *only if* size != 0 */
+	/* Modify the size, as usual, unless we behave like free() */
 	size_t modified_size = size;
 	size_t modified_alignment = sizeof (void *);
-	if (size != 0)
+	if (userptr == NULL || size != 0)
 	{
 		ALLOC_EVENT(pre_alloc)(&modified_size, &modified_alignment, caller);
 		assert(modified_alignment == sizeof (void *));
